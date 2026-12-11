@@ -1,0 +1,5 @@
+- [x] Set BlackRock Technologies end date to October 2026.
+- [x] Add Zero with the supplied images and both store links; add Sportify's App Store link.
+- [x] Replace the CV with the newly uploaded PDF.
+- [x] Verify the project cards, links, date, tests, and build; commit only these task changes.
+- [x] Package the complete project source and uploaded media as a ZIP.
