@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Smartphone, Github, ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
+import { ExternalLink, Smartphone, Github, ChevronLeft, ChevronRight, Play, type LucideIcon } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 import sportify1 from "@/assets/sportify-1.png";
@@ -41,6 +42,12 @@ import scoop1 from "@/assets/scoop-1.jpeg";
 import scoop2 from "@/assets/scoop-2.jpeg";
 import scoop3 from "@/assets/scoop-3.jpeg";
 import scoop4 from "@/assets/scoop-4.jpeg";
+import dietrush1 from "@/assets/dietrush-1.png";
+import dietrush2 from "@/assets/dietrush-2.png";
+import dietrush3 from "@/assets/dietrush-3.jpeg";
+import dietrush4 from "@/assets/dietrush-4.png";
+import dietrush5 from "@/assets/dietrush-5.png";
+
 import zeroClientDiscover from "@/assets/zero-client-discover.webp";
 import zeroClientBooking from "@/assets/zero-client-booking.webp";
 import zeroBarberQueue from "@/assets/zero-barber-queue.webp";
@@ -61,6 +68,20 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "Diet Rush",
+    desc: "Healthy meal-subscription and nutrition tracking app with custom meal plans, progress tracking, admin dashboard, and real-time notifications.",
+    links: [
+      { label: "GitHub", href: "https://github.com/Absattar22/Diet_Rush" },
+    ],
+    icon: Smartphone,
+    tags: ["Flutter", "Bloc", "Firebase", "Meal Plans"],
+    screenshots: [dietrush1, dietrush2, dietrush3, dietrush4, dietrush5],
+    video: {
+      desktop: `${import.meta.env.BASE_URL}videos/dietrush-desktop.mp4`,
+      mobile: `${import.meta.env.BASE_URL}videos/dietrush-mobile.mp4`,
+    },
+  },
+  {
     title: "Zero",
     desc: "Barber booking and shop management app for Egypt, with queue tracking, appointment scheduling, branch management, and business insights.",
     links: [
@@ -75,20 +96,6 @@ const projects: Project[] = [
       zeroBarberQueue,
       zeroBusinessOverview,
     ],
-  },
-  {
-    title: "Diet Rush",
-    desc: "Healthy meal-subscription and nutrition tracking app with custom meal plans, progress tracking, admin dashboard, and real-time notifications.",
-    links: [
-      { label: "GitHub", href: "https://github.com/Absattar22/Diet_Rush" },
-    ],
-    icon: Smartphone,
-    tags: ["Flutter", "Bloc", "Firebase", "Meal Plans"],
-    screenshots: [],
-    video: {
-      desktop: `${import.meta.env.BASE_URL}videos/dietrush-desktop.mp4`,
-      mobile: `${import.meta.env.BASE_URL}videos/dietrush-mobile.mp4`,
-    },
   },
   {
     title: "Sportify",
@@ -159,7 +166,7 @@ const projects: Project[] = [
   },
 ];
 
-const ResponsiveVideoPlayer = ({
+const ResponsiveVideoDialog = ({
   video,
   title,
 }: {
@@ -170,31 +177,37 @@ const ResponsiveVideoPlayer = ({
   const src = isMobile ? video.mobile : video.desktop;
 
   return (
-    <div
-      className="relative mb-4"
-      onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-      }}
-    >
-      <div
-        className={
-          isMobile
-            ? "relative mx-auto w-[220px] aspect-[9/16] rounded-[1.8rem] overflow-hidden bg-background border border-foreground/10 shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.5)]"
-            : "relative w-full aspect-video rounded-xl overflow-hidden bg-background border border-foreground/10 shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.5)]"
-        }
-      >
-        <video
-          key={src}
-          src={src}
-          controls
-          playsInline
-          preload="metadata"
-          aria-label={`${title} promo video (${isMobile ? "mobile" : "desktop"})`}
-          className="w-full h-full object-cover"
-        />
-      </div>
-    </div>
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button size="sm" variant="default">
+          <Play size={14} aria-hidden="true" />
+          Watch Promo
+        </Button>
+      </DialogTrigger>
+      <DialogContent className={isMobile ? "max-w-[320px] p-4" : "max-w-4xl p-4"}>
+        <DialogHeader>
+          <DialogTitle>{title} — Promo Video</DialogTitle>
+        </DialogHeader>
+        <div
+          className={
+            isMobile
+              ? "relative mx-auto w-full max-w-[260px] aspect-[9/16] rounded-2xl overflow-hidden bg-background border border-foreground/10"
+              : "relative w-full aspect-video rounded-xl overflow-hidden bg-background border border-foreground/10"
+          }
+        >
+          <video
+            key={src}
+            src={src}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            aria-label={`${title} promo video (${isMobile ? "mobile" : "desktop"})`}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
@@ -379,11 +392,7 @@ const ProjectsSection = () => {
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{p.desc}</p>
 
-                  {p.video ? (
-                    <ResponsiveVideoPlayer video={p.video} title={p.title} />
-                  ) : (
-                    <ScreenshotCarousel screenshots={p.screenshots} />
-                  )}
+                  <ScreenshotCarousel screenshots={p.screenshots} />
                 </div>
 
                 <div className="space-y-4">
@@ -398,6 +407,7 @@ const ProjectsSection = () => {
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-2 border-t border-glass-border pt-4">
+                    {p.video && <ResponsiveVideoDialog video={p.video} title={p.title} />}
                     {p.links.map((link) => (
                       <Button key={link.label} asChild size="sm" variant="outline">
                         <a href={link.href} target="_blank" rel="noopener noreferrer">
