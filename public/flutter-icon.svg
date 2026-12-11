@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 317">
+  <defs>
+    <linearGradient id="flutter-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A237E" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1A237E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <polygon fill="#47C5FB" points="157.666,0 0,157.667 48.8,206.467 255.268,0"/>
+  <polygon fill="#47C5FB" points="156.567,145.397 72.149,229.815 121.133,279.531 169.843,230.821 255.268,145.397"/>
+  <polygon fill="#00569E" points="121.133,279.531 158.215,316.613 255.268,316.613 169.843,230.821"/>
+  <polygon fill="#00B5F8" points="71.6,230.364 120.401,181.563 169.843,230.821 121.133,279.531"/>
+  <polygon fill="url(#flutter-grad)" points="121.133,279.531 161.693,266.072 165.722,234.941"/>
+</svg>
