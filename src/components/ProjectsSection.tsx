@@ -392,7 +392,32 @@ const ProjectsSection = () => {
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{p.desc}</p>
 
-                  <ScreenshotCarousel screenshots={p.screenshots} />
+                  {p.video ? (
+                    <div
+                      className="relative mb-4 group/carousel"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                      }}
+                    >
+                      <div className="relative mx-auto w-[220px] h-[400px]">
+                        <div className="absolute inset-0 rounded-[2.2rem] bg-gradient-to-br from-foreground/10 via-foreground/5 to-transparent border border-foreground/10 shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.5)]" />
+                        <div className="absolute inset-2 rounded-[1.8rem] overflow-hidden bg-background border border-foreground/10">
+                          <div className="absolute top-2 left-1/2 -translate-x-1/2 w-14 h-4 bg-foreground/80 rounded-full z-20 pointer-events-none" />
+                          <video
+                            src={p.video.mobile}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            aria-label={`${p.title} mobile promo video`}
+                            className="absolute inset-0 w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <ScreenshotCarousel screenshots={p.screenshots} />
+                  )}
                 </div>
 
                 <div className="space-y-4">
