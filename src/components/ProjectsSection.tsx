@@ -70,9 +70,7 @@ const projects: Project[] = [
   {
     title: "Diet Rush",
     desc: "Healthy meal-subscription and nutrition tracking app with custom meal plans, progress tracking, admin dashboard, and real-time notifications.",
-    links: [
-      { label: "GitHub", href: "https://github.com/Absattar22/Diet_Rush" },
-    ],
+    links: [],
     icon: Smartphone,
     tags: ["Flutter", "Bloc", "Firebase", "Meal Plans"],
     screenshots: [dietrush1, dietrush2, dietrush3, dietrush4, dietrush5],
@@ -456,11 +454,7 @@ const ProjectsSection = () => {
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{p.desc}</p>
 
-                  {p.video ? (
-                    <PhoneFrameVideo video={p.video} title={p.title} />
-                  ) : (
-                    <ScreenshotCarousel screenshots={p.screenshots} />
-                  )}
+                  <ScreenshotCarousel screenshots={p.screenshots} />
                 </div>
 
                 <div className="space-y-4">
